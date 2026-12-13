@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mod Design Rules</title>
+<meta name="description" content="The standing rules for every Starfield mod Richard Bejtlich builds or fixes, and the requirements each mod must meet before a test and a release.">
+<style>
+/* ==========================================================================================
+   house style: house.css (2026-11-29)
+   Taken from the Development Hub's style, with one change chosen on 2026-11-29: the menu is
+   240px wide (the hub had 220px). The group label comes from the PMT Guide (".rail .grp").
+   The rules that go with it are in the style guide beside this file (STYLE-GUIDE.md).
+   Keep every comment in this file free of private names, paths and commit hashes: the blocks
+   below are copied, comments and all, into public pages.
+
+   Every site is one self-contained page: copy the blocks a page needs into its <style>; never
+   link to this file. Each block below says which class names and ids the page must use.
+
+   Blocks, in order:
+     1. Theme variables (light, dark by system setting, dark by data-theme)
+     2. Base (box sizing, body text, links, headings, [hidden])
+     3. Layout and menu (.layout, nav.toc, links, edges, lit link, focus, hover, group labels)
+     4. Header (header#top, .eyebrow, h1, .lede, .byline)
+     5. Panels (section.cat, plus tints for tables and code inside panels, plus .card)
+     6. Richard is modding and What's new (section.cat.mods, section.cat.news)
+     7. Footer
+     8. Narrow screens (the menu becomes a row of chips)
+     9. Smooth scrolling (only when the reader allows motion)
+   ========================================================================================== */
+
+
+/* ---- 1. Theme variables ------------------------------------------------------------------
+   Names used by every block below. Light is the default; dark follows the system setting
+   unless the page sets data-theme="light", and data-theme="dark" forces dark.
+   --h is not set here: each panel, card and menu link sets its own hue, e.g. style="--h: 215".
+   --tint-th-* (table heads and code inside panels) is from the worked-example template that
+   Load Order Facts and Scene Hunt share; the hub has no tables, so it has no --tint-th-*. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --panel2: #edf0f5; --fg: #1b2130; --muted: #5b6476; --line: #dce0e8; --accent: #2f56c9;
+  --side: #141925; --side-text: #c9cfdb; --side-muted: #7f889b; --side-hover: #232a3a;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, Consolas, monospace;
+  --tint-s: 70%; --tint-l: 95%; --tint-bd-s: 45%; --tint-bd-l: 85%; --tint-th-s: 55%; --tint-th-l: 90%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #181c25; --panel2: #232836; --fg: #e3e7ef; --muted: #9aa3b5; --line: #2c3240; --accent: #8ea6ff;
+  --side: #0b0e14; --side-text: #aab2c2; --side-muted: #6c7588; --side-hover: #1a1f2b;
+  --tint-s: 28%; --tint-l: 14%; --tint-bd-s: 25%; --tint-bd-l: 24%; --tint-th-s: 25%; --tint-th-l: 20%; color-scheme: dark }
+
+
+/* ---- 2. Base ------------------------------------------------------------------------------
+   Body text is 15px with a line height of 1.6. There are no width caps on text.
+   [hidden] must win over "header, section { display: grid }" below, or sections that a search
+   hides stay on screen (the reference lists found this; keep it on any page that filters). */
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 26px; font-weight: 650; }
+h2 { font-size: 21px; font-weight: 650; line-height: 1.3; }
+p { margin: 0; }
+li::marker { color: var(--muted); }
+
+
+/* ---- 3. Layout and menu --------------------------------------------------------------------
+   Markup:
+     <div class="layout">
+       <nav class="toc" aria-label="Sections"><ul>
+         <li><a class="sec" href="#top">Top</a></li>
+         <li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+         <li class="grp">Group label</li>
+         <li><a class="sec edge" style="--h: 215" href="#some-id">Section name <span>12</span></a></li>
+         <li><a class="sub edge" style="--h: 215" href="#a-card">An indented link</a></li>
+       </ul></nav>
+       <main> header#top, sections, footer </main>
+     </div>
+   - .edge gives a link its 4px muted edge in the hue --h; give every link but Top an edge (as the hub does).
+   - .active is set by spy.js on the link of the section in view (with aria-current="location").
+   - li.gap adds space above a link; li.grp is a group label (small, muted, uppercase, as in the PMT Guide).
+   - <span> inside a link is a right-aligned count in mono; a.sub is an indented link.
+   - main keeps the 100rem maximum the pages already have.
+   - scroll-margin-top 16px: a page with a sticky search bar raises it on its sections (the
+     reference lists use 76px) and then sets data-spy-line on the menu larger than every
+     scroll-margin-top the page has, the narrow-screen ones included. */
+.layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--side); color: var(--side-text);
+  padding-block: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: 12px; }
+.toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1px; }
+.toc li.gap { margin-top: 10px; }
+.toc li.grp { margin: 14px 0 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--side-muted); line-height: 1.3; }
+.toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 4px; color: var(--side-text);
+  text-decoration: none; font-size: 14px; line-height: 1.3; }
+.toc a.sub { padding-left: 20px; }
+.toc a span { color: var(--side-muted); font: 12px var(--mono); }
+.toc a:hover, .toc a:focus-visible { background: var(--side-hover); color: #fff; }
+.toc a.active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+.toc a.active:hover { background: rgba(255,255,255,.18); }
+.toc a.edge { box-shadow: inset 4px 0 0 hsl(var(--h) 30% 32%); }
+/* after .active, so focus always shows on the lit link too; light blue in both themes, since the menu is dark in both */
+.toc a:focus-visible { outline: 2px solid #8ea6ff; outline-offset: 1px; }
+main { max-width: 100rem; display: grid; gap: 28px; min-width: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header, section { display: grid; gap: 12px; min-width: 0; scroll-margin-top: 16px; }
+
+
+/* ---- 4. Header -----------------------------------------------------------------------------
+   Markup: <header id="top"> <p class="eyebrow">build line</p> <h1>Title</h1> <p class="lede">...</p>
+   <p class="byline">By ...</p> <p class="byline">hub line</p> (stat tiles stay as the page has them) </header> */
+header p { color: var(--muted); }
+.eyebrow { font: 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
+.lede { font-size: 16px; }
+.byline { font-size: 14px; }
+
+
+/* ---- 5. Panels -----------------------------------------------------------------------------
+   Explainer sections only (data tables keep their plain frames, user 2026-11-29).
+   Markup: <section id="..." class="cat" style="--h: 215"> <h2>Heading</h2> ... </section>
+   The panel's hue must match its menu link's --h. Lists inside a panel get the house spacing.
+   The table and code lines are the worked-example template's tints, for small
+   tables and code inside an explainer panel; leave them out if a page has neither.
+   .card: a tile inside a panel with a 5px top stripe in the panel's hue (the hub's cards). */
+section.cat { background: hsl(var(--h) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l));
+  border-radius: 14px; padding: 16px 18px 18px; }
+section.cat > h2 { font-size: 21px; padding-bottom: 6px; border-bottom: 1px solid hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat ul { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; }
+section.cat th, section.cat td { border-bottom-color: hsl(var(--h) var(--tint-bd-s) var(--tint-bd-l)); }
+section.cat thead th { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat code, section.cat pre { background: hsl(var(--h) var(--tint-th-s) var(--tint-th-l)); }
+section.cat pre code { background: none; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid hsl(var(--h) 60% 62%);
+  border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+
+
+/* ---- 6. Richard is modding and What's new ---------------------------------------------------
+   Richard is modding (2026-12-03): a rose panel, hue 350, directly above What's new on every
+   public page. It has no menu link (Top lands on it). The dark theme gets a brighter rose tint.
+   Markup (word for word on every page):
+   <section id="richards-mods" class="cat mods" style="--h: 350"> <h2>Richard is modding</h2>
+     <ul> <li>Try Richard's mods at <a>Creations</a> and <a>Nexus Mods</a>.</li>
+     <li>Need help with Richard's mods? Visit <a>Help Richard Help You</a>.</li> </ul> </section>
+   What's new: right after the Richard is modding panel, which itself comes right after the
+   header (after the stat tiles where a page has them). A warm panel, hue 25,
+   with the heading inside it; items newest first, each starting with a bold date.
+   Markup: <section id="news" class="cat news" style="--h: 25"> <h2>What's new</h2>
+     <ul> <li><strong>2026-11-29.</strong> A full sentence about the change.</li> ... </ul> </section>
+   Needs block 5. The id is the page's own (the hub uses "whats-new", the reference lists "news").
+   .news sets hue 25 even if the inline style is left out. */
+section.news { --h: 25; }
+section.mods { --h: 350; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) section.mods {
+  --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; } }
+:root[data-theme="dark"] section.mods { --tint-s: 42%; --tint-l: 24%; --tint-bd-s: 38%; --tint-bd-l: 35%; }
+
+
+/* ---- 7. Footer -----------------------------------------------------------------------------
+   Centered, 12px, muted, with a top border; three <p> lines:
+   who made the page (with the YouTube link), the unofficial-page and trademark sentence, and the
+   link to the page's source repo. The exact wording is in the style guide. */
+footer { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+
+/* ---- 8. Narrow screens ---------------------------------------------------------------------
+   At 860px and below the menu leaves the side and becomes a wrapping row of chips above the page
+   (the hub's breakpoint, the same as the reference lists'). Group labels become a full-width line
+   that starts a new row of chips. The 28px phone title is the sister sites'. */
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .toc { position: static; height: auto; padding: 14px 16px; }
+  .toc ul { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc li.gap { margin-top: 0; }
+  .toc li.grp { flex-basis: 100%; margin: 6px 0 0 2px; }
+  .toc a.sub { padding-left: 10px; }
+  h1 { font-size: 28px; }
+  section.cat { padding: 14px 12px 16px; }
+}
+
+
+/* ---- 9. Smooth scrolling -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+
+/* ---- 10. Hide menu ---------------------------------------------------------------------------
+   For menu-toggle.js (2026-12-09). The script puts a "Hide menu" button at the top of the menu and a
+   "Show menu" button at the top of main, and sets class nomenu on the root element while the menu is
+   hidden. Narrow screens keep their row of chips and show neither button. */
+.menu-toggle { display: block; width: 100%; margin: 0 0 10px; padding: 6px 10px; border: 1px solid var(--side-hover); border-radius: 4px;
+  background: transparent; color: var(--side-muted); font: 13px var(--body); text-align: left; cursor: pointer; }
+.menu-toggle:hover, .menu-toggle:focus-visible { background: var(--side-hover); color: var(--side-text); }
+.menu-show { display: none; justify-self: start; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--fg); font: 13px var(--body); cursor: pointer; }
+.menu-show:hover, .menu-show:focus-visible { border-color: var(--accent); }
+html.nomenu .layout { grid-template-columns: minmax(0, 1fr); }
+html.nomenu .toc { display: none; }
+html.nomenu .menu-show { display: inline-block; }
+@media (max-width: 860px) {
+  .menu-toggle, .menu-show, html.nomenu .menu-show, [data-menu-toggle] { display: none; }
+  html.nomenu .toc { display: block; }
+}
+
+
+section.cat { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+section.cat > * { min-width: 0; }
+section.cat ol, section.cat ul { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+section.cat h3 { font-size: 17px; font-weight: 600; margin: 8px 0 0; scroll-margin-top: 16px; }
+section.cat.routine { background: hsl(var(--h) var(--tint-s) calc(var(--tint-l) - 4%)); border-top: 6px solid hsl(var(--h) 65% 62%); padding: 20px 22px 22px; }
+code { font: 13px var(--mono); padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+pre code { padding: 0; overflow-wrap: normal; white-space: pre; }
+.frame { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+thead th { font-size: 13px; font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+figure { margin: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+figcaption { font-weight: 600; }
+.flow ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 24px; }
+.flow .step { position: relative; flex: 0 0 auto; max-width: 560px; display: grid; align-content: start; gap: 4px; padding: 10px 12px; border-radius: 10px; font-size: 14px; line-height: 1.45;
+  background: hsl(var(--w) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--w) 45% 55% / .55); border-top: 5px solid hsl(var(--w) 60% 62%); }
+.flow .who { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.flow .who b { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 10px; margin-right: 4px; background: hsl(var(--w) 60% 62%); color: #10131a; font-size: 12px; }
+.flow .step + .step::before { content: "\2193"; position: absolute; left: 50%; top: -22px; transform: translateX(-50%); color: var(--muted); font-size: 18px; line-height: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+.lg { padding: 1px 8px; border-radius: 999px; color: var(--fg); background: hsl(var(--w) var(--tint-s) var(--tint-l)); border: 1px solid hsl(var(--w) 60% 62%); }
+.copybox { display: grid; gap: 8px; }
+.copyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.copybtn { font: 600 14px var(--body); color: var(--fg); background: var(--surface); border: 1px solid hsl(var(--h) 45% 55%); border-radius: 8px; padding: 8px 16px; min-height: 40px; cursor: pointer; }
+.copybtn:hover { border-color: var(--accent); color: var(--accent); }
+.copybtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.copystatus { font-size: 14px; color: var(--muted); }
+.copytext summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+.copytext pre { margin-top: 8px; }
+.copytext pre code { white-space: pre-wrap; overflow-wrap: break-word; }
+@media (max-width: 600px) {
+  .flow .step { max-width: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Sections" data-spy="a.sec"><ul>
+<li><a class="sec" href="#top">Top</a></li>
+<li class="gap"><a class="sec edge" style="--h: 25" href="#news">What's new</a></li>
+<li><a class="sec edge" style="--h: 45" href="#design-tenets">Design tenets</a></li>
+<li><a class="sec edge" style="--h: 182" href="#the-rules-at-a-glance">The rules at a glance</a></li>
+<li><a class="sec edge" style="--h: 320" href="#requirements">Requirements</a></li>
+<li><a class="sec edge" style="--h: 98" href="#records-and-scripts">Records and scripts</a></li>
+<li><a class="sec edge" style="--h: 235" href="#scripts-and-logging">Scripts and logging</a></li>
+<li><a class="sec edge" style="--h: 12" href="#text-players-read">Text players read</a></li>
+<li><a class="sec edge" style="--h: 150" href="#gameplay-rules">Gameplay rules</a></li>
+<li><a class="sec edge" style="--h: 288" href="#fixing-someone-elses-mod">Fixing someone else&#x27;s mod</a></li>
+<li><a class="sec edge" style="--h: 65" href="#names-versions-and-packages">Names, versions and packages</a></li>
+<li><a class="sec edge" style="--h: 202" href="#build-tools-and-checks">Build tools and checks</a></li>
+<li><a class="sec edge" style="--h: 340" href="#saves-and-testing">Saves and testing</a></li>
+<li><a class="sec edge" style="--h: 118" href="#documents-and-store-pages">Documents and store pages</a></li>
+<li><a class="sec edge" style="--h: 255" href="#creations-ready-rules">Creations-ready rules</a></li>
+</ul></nav>
+<main>
+<header id="top">
+  <p class="eyebrow">Starfield mod rules &middot; page built 2026-12-13 21:12 UTC</p>
+  <h1>Mod Design Rules</h1>
+  <p class="lede">These are the standing rules for every Starfield mod that Richard Bejtlich builds or fixes with Claude Code, Anthropic's AI coding tool. They were checked against our current rules on 2026-12-13. This page is a summary for reading, and the rule files that Claude follows hold the full detail.</p>
+  <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> &middot; <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
+  <p class="byline">More Starfield tools and references are on the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>.</p>
+</header>
+
+<section id="richards-mods" class="cat mods" style="--h: 350">
+  <h2>Richard is modding</h2>
+  <ul>
+    <li>Try Richard's mods at <a href="https://creations.bethesda.net/en/starfield/all?author_displayname=taosecurity" target="_blank" rel="noopener">Creations</a> and <a href="https://www.nexusmods.com/profile/taosecurity/mods" target="_blank" rel="noopener">Nexus Mods</a>.</li>
+    <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>.</li>
+  </ul>
+</section>
+
+<section id="news" class="cat news" style="--h: 25">
+  <h2>What's new</h2>
+  <ul><li><strong>2026-12-13.</strong> This page is new. It lists the standing rules for every Starfield mod Richard builds or fixes, and the requirements each mod must meet before a test and a release.</li></ul>
+</section>
+
+<section id="design-tenets" class="cat" style="--h: 45">
+  <h2>Design tenets</h2>
+  <p>These tenets apply to every mod and every tool we make. They were written down on 2026-12-03, and every rule and requirement on this page serves at least one of them.</p>
+  <ol><li><strong>It works.</strong> It does what it says in normal use, and we prove that with logs and tests before a release. We don't chase every edge case.</li><li><strong>It plays well with others.</strong> Our mods change no vanilla records and add their own records instead. Our tools only read your files unless you ask them to change something.</li><li><strong>It's safe.</strong> It has no obvious security holes. Our tools make no network connections unless fetching data is their job, and we share no game code anywhere.</li><li><strong>You can see what it does.</strong> Every scripted mod logs, and every tool has a log option. One document tells the whole story of each mod.</li><li><strong>A stranger can use it.</strong> We write in plain language and full sentences. Our steps work without anything of ours installed.</li><li><strong>It's consistent.</strong> Our projects use the same names, patterns and behavior, and our mods match the behavior of the vanilla game.</li><li><strong>It stays lean.</strong> We keep nothing only so that old saves load, and a new build removes whatever it replaces.</li><li><strong>It respects other authors.</strong> We comply with every license that applies to our work. We get the original author's permission on record before we release a change to their work, and we credit them. We prove a bug before we report it.</li><li><strong>We contribute to the community.</strong> We release our work as open source code whenever the project allows.</li></ol>
+  <div class="copybox"><div class="copyrow"><button type="button" class="copybtn" data-copy="copytext-1">Copy all 9 tenets</button><span class="copystatus" role="status" aria-live="polite"></span></div>
+<details class="copytext"><summary>Show the text that the button copies (9 items)</summary><pre><code id="copytext-1">Design tenets from the Mod Design Rules page
+
+1. It works. It does what it says in normal use, and we prove that with logs and tests before a release. We don't chase every edge case.
+2. It plays well with others. Our mods change no vanilla records and add their own records instead. Our tools only read your files unless you ask them to change something.
+3. It's safe. It has no obvious security holes. Our tools make no network connections unless fetching data is their job, and we share no game code anywhere.
+4. You can see what it does. Every scripted mod logs, and every tool has a log option. One document tells the whole story of each mod.
+5. A stranger can use it. We write in plain language and full sentences. Our steps work without anything of ours installed.
+6. It's consistent. Our projects use the same names, patterns and behavior, and our mods match the behavior of the vanilla game.
+7. It stays lean. We keep nothing only so that old saves load, and a new build removes whatever it replaces.
+8. It respects other authors. We comply with every license that applies to our work. We get the original author's permission on record before we release a change to their work, and we credit them. We prove a bug before we report it.
+9. We contribute to the community. We release our work as open source code whenever the project allows.
+</code></pre></details></div>
+</section>
+<section id="the-rules-at-a-glance" class="cat routine" style="--h: 182">
+  <h2>The rules at a glance</h2>
+  <figure class="flow"><figcaption id="flow-1">Every mod goes from a conflict-free design through the build checks to an audit and a test with a new character.</figcaption><ol aria-labelledby="flow-1"><li class="step" style="--w: 215"><span class="who"><b>1</b> Claude</span><span>Claude reads the project's notes and the rules on this page before designing.</span></li><li class="step" style="--w: 215"><span class="who"><b>2</b> Claude</span><span>Claude lists every vanilla record and vanilla script the design would touch.</span></li><li class="step" style="--w: 215"><span class="who"><b>3</b> Claude</span><span>Claude finds a way to do each one with the mod's own records and scripts.</span></li><li class="step" style="--w: 215"><span class="who"><b>4</b> Claude</span><span>If a vanilla edit can't be avoided, Claude says so, and the mod's document names the conflict.</span></li><li class="step" style="--w: 150"><span class="who"><b>5</b> Automatic</span><span>The build compiles the scripts without the release flag, writes the plugin with BuildKit and runs the gap check.</span></li><li class="step" style="--w: 150"><span class="who"><b>6</b> Automatic</span><span>Our package check checks the names, the zips, the mod's document and the other house rules.</span></li><li class="step" style="--w: 215"><span class="who"><b>7</b> Claude</span><span>Before a release, a pre-release audit looks for vanilla edits, stuck states, exploits and text problems.</span></li><li class="step" style="--w: 32"><span class="who"><b>8</b> Richard</span><span>Richard tests the build with a new character and records the results.</span></li></ol><div class="legend"><span class="lg" style="--w: 215">Claude</span><span class="lg" style="--w: 150">Automatic</span><span class="lg" style="--w: 32">Richard</span></div></figure>
+  <ul><li><strong>The design is conflict-free.</strong> The mod edits no vanilla records, and it replaces a vanilla script only when nothing else works and Richard agreed. It adds its own records and scripts and attaches them to the game from the outside.</li><li><strong>Every scripted mod logs.</strong> Each script logs with <code>Debug.Trace</code> and the mod's prefix. The messages appear only when the "Show Debug Messages (PC only)" setting is Enable, and it is Disable by default.</li><li><strong>Player text uses Message records.</strong> Text the player sees comes from Message records, so it also works on Xbox and PlayStation.</li><li><strong>Names and packages follow fixed patterns.</strong> A plugin is named <code>&lt;ModName&gt;.esm</code>, and a zip holds at most one plugin. Versions are numbers, and no Papyrus source ships in a zip.</li><li><strong>Players never get stuck.</strong> Every conversation can be left with B, Tab or Esc, and every item works by itself.</li><li><strong>Old saves don't matter.</strong> We test with new characters and remove whatever a new build replaces.</li><li><strong>Each mod has one document.</strong> The FEATURES file holds all of a mod's text. The README and the store pages are made from it.</li></ul>
+</section>
+<section id="requirements" class="cat" style="--h: 320">
+  <h2>Requirements</h2>
+  <p>Every requirement below is in force now. A mod must meet each one that applies to it before it goes to a test, and again before a release. The other sections of this page explain the reasons and give the details.</p>
+  <h3 id="every-mod">Every mod</h3>
+  <div class="frame"><table>
+<thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>The mod edits no vanilla records. An edit that can't be avoided is named in the design, and the mod's document names the conflict.</td><td>The pre-release audit lists every override with <a href="https://github.com/taosecurity/sf-mod-check" target="_blank" rel="noopener">sf-mod-check</a>.</td></tr>
+<tr><td>R2</td><td>The plugin holds no dirty edits, meaning no records copied unchanged from a master.</td><td>The pre-release audit</td></tr>
+<tr><td>R3</td><td>The plugin is named <code>&lt;ModName&gt;.esm</code>, with no spaces.</td><td>The design review</td></tr>
+<tr><td>R4</td><td>The plugin name never ends in <code>-ShatteredSpace.esm</code> or <code>-Constellation.esm</code>, because Starfield removes such plugins from Plugins.txt. It also avoids the untested endings <code>-Starfield</code>, <code>-OldMars</code> and <code>-SFBGS…</code>, and it doesn't start with <code>BlueprintShips-</code>. An Addon ending such as <code>-ShatteredSpaceAddon.esm</code> is safe.</td><td>Our package check refuses such names.</td></tr>
+<tr><td>R5</td><td>Each zip holds at most one plugin, and it has no "Optional" folders.</td><td><a href="https://github.com/taosecurity/sf-mod-build" target="_blank" rel="noopener">sf-mod-build</a> and our package check</td></tr>
+<tr><td>R6</td><td>Every file in a part zip has a name that no sibling zip uses, such as <code>LICENSE-&lt;ModName&gt;-&lt;Part&gt;.txt</code>.</td><td>Our zip-splitting script names the part documents.</td></tr>
+<tr><td>R7</td><td>The zip is named <code>&lt;ModName&gt;-&lt;version&gt;.zip</code>, and the version is a number.</td><td>The design review</td></tr>
+<tr><td>R8</td><td>The zip carries no Papyrus source.</td><td>Our package check</td></tr>
+<tr><td>R9</td><td>The mod is built against the Steam version of the game with pinned tool versions.</td><td>sf-mod-build and our list of pinned tools</td></tr>
+<tr><td>R10</td><td>The gap check finishes with every ERROR fixed.</td><td><code>sf-mod-check gap</code>, run by the build</td></tr>
+<tr><td>R11</td><td>Our package check says OK.</td><td>Our package check, which runs <code>sf-mod-check release</code> and adds our house rules</td></tr>
+<tr><td>R12</td><td>The mod keeps no records, scripts or code only for older saves.</td><td>The design review and the pre-release audit</td></tr>
+<tr><td>R13</td><td>Every test uses a new character and follows the mod's test plan.</td><td>The test plan</td></tr>
+<tr><td>R14</td><td>Every named record the mod adds has an EditorID that starts with <code>Bej</code> plus the mod's short code, such as <code>BejVSC_LinkResident</code>. The Creation Kit's Object Window filter <code>Bej</code> then finds all of our records. The mod's <code>bej-exceptions.txt</code> lists records inherited from another author. It also holds the legacy names of Clean Hit, Astroneer Reloaded, Terrormorph Detector Demo and Astrid Reloaded's main plugin.</td><td>Our package check fails the build on any other record.</td></tr>
+</tbody></table></div>
+  <h3 id="every-mod-with-scripts">Every mod with scripts</h3>
+  <div class="frame"><table>
+<thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
+<tbody>
+<tr><td>R15</td><td>Every script logs with <code>Debug.Trace</code> and the mod's prefix.</td><td>The pre-release audit reads every script.</td></tr>
+<tr><td>R16</td><td>The mod has its own Gameplay Options group with a "Show Debug Messages (PC only)" setting that is Disable by default.</td><td>The pre-release audit</td></tr>
+<tr><td>R17</td><td>The mod's document says how to turn on Papyrus logging.</td><td>The pre-release audit</td></tr>
+<tr><td>R18</td><td>The scripts are never compiled with the release flag.</td><td>sf-mod-build never uses it.</td></tr>
+<tr><td>R19</td><td>Each script uses the mod's own prefix and namespace, so no two of our mods share a script path.</td><td>The design review</td></tr>
+</tbody></table></div>
+  <h3 id="mods-with-dialogue-items-or-another-authors-work">Mods with dialogue, items or another author's work</h3>
+  <div class="frame"><table>
+<thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
+<tbody>
+<tr><td>R20</td><td>Every conversation and dialogue scene can be left with B, Tab or Esc.</td><td>The pre-release audit and the test plan</td></tr>
+<tr><td>R21</td><td>Most custom items are sold by Marcel Duris at the Trade Authority on the Den.</td><td>The design review</td></tr>
+<tr><td>R22</td><td>A mod built on another author's work has that author's permission on record before any release.</td><td>The release checklist reads our permissions record.</td></tr>
+</tbody></table></div>
+  <h3 id="new-mods-and-mods-picked-for-creations">New mods and mods picked for Creations</h3>
+  <div class="frame"><table>
+<thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
+<tbody>
+<tr><td>R23</td><td>Text the player must see is a Message record shown with <code>Show()</code>.</td><td><a href="https://github.com/taosecurity/sf-papyrus-ref" target="_blank" rel="noopener">sf-papyrus-ref</a> and the Creations check</td></tr>
+<tr><td>R24</td><td>A new builder uses <a href="https://github.com/taosecurity/BuildKit" target="_blank" rel="noopener">BuildKit</a>.</td><td>The design review</td></tr>
+</tbody></table></div>
+  <h3 id="every-released-mod">Every released mod</h3>
+  <div class="frame"><table>
+<thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
+<tbody>
+<tr><td>R25</td><td><code>FEATURES-&lt;ModName&gt;.md</code> holds all of the mod's text, and <code>README.md</code> is a byte-for-byte copy of it.</td><td>The build stops when they differ.</td></tr>
+<tr><td>R26</td><td>The store text is generated from the FEATURES file, never written by hand.</td><td>Our store-text generator</td></tr>
+</tbody></table></div>
+  <h3 id="every-mod-that-replaces-game-files">Every mod that replaces game files</h3>
+  <div class="frame"><table>
+<thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
+<tbody>
+<tr><td>R27</td><td>The mod replaces no vanilla script unless no other route exists and Richard approved it at design time. FEATURES names each replaced script and the mods it conflicts with.</td><td><code>sf-mod-check triage</code>, run by the build and the pre-release audit</td></tr>
+<tr><td>R28</td><td>FEATURES names the kind of every other game file the mod replaces, such as an NPC's face, voice or meshes.</td><td><code>sf-mod-check triage</code>, run by the build and the pre-release audit</td></tr>
+</tbody></table></div>
+  <h3 id="every-mod-that-adds-inventory-items">Every mod that adds inventory items</h3>
+  <div class="frame"><table>
+<thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
+<tbody>
+<tr><td>R29</td><td>Every inventory item with a model copies the preview transforms of the vanilla item whose model it reuses, so it doesn't lie flat in the inventory preview.</td><td>Our package check fails the build otherwise.</td></tr>
+</tbody></table></div>
+  <div class="copybox"><div class="copyrow"><button type="button" class="copybtn" data-copy="copytext-2">Copy all 29 requirements</button><span class="copystatus" role="status" aria-live="polite"></span></div>
+<details class="copytext"><summary>Show the text that the button copies (29 lines without the last column)</summary><pre><code id="copytext-2">Requirements from the Mod Design Rules page
+
+Every mod
+R1. The mod edits no vanilla records. An edit that can't be avoided is named in the design, and the mod's document names the conflict.
+R2. The plugin holds no dirty edits, meaning no records copied unchanged from a master.
+R3. The plugin is named &lt;ModName&gt;.esm, with no spaces.
+R4. The plugin name never ends in -ShatteredSpace.esm or -Constellation.esm, because Starfield removes such plugins from Plugins.txt. It also avoids the untested endings -Starfield, -OldMars and -SFBGS…, and it doesn't start with BlueprintShips-. An Addon ending such as -ShatteredSpaceAddon.esm is safe.
+R5. Each zip holds at most one plugin, and it has no "Optional" folders.
+R6. Every file in a part zip has a name that no sibling zip uses, such as LICENSE-&lt;ModName&gt;-&lt;Part&gt;.txt.
+R7. The zip is named &lt;ModName&gt;-&lt;version&gt;.zip, and the version is a number.
+R8. The zip carries no Papyrus source.
+R9. The mod is built against the Steam version of the game with pinned tool versions.
+R10. The gap check finishes with every ERROR fixed.
+R11. Our package check says OK.
+R12. The mod keeps no records, scripts or code only for older saves.
+R13. Every test uses a new character and follows the mod's test plan.
+R14. Every named record the mod adds has an EditorID that starts with Bej plus the mod's short code, such as BejVSC_LinkResident. The Creation Kit's Object Window filter Bej then finds all of our records. The mod's bej-exceptions.txt lists records inherited from another author. It also holds the legacy names of Clean Hit, Astroneer Reloaded, Terrormorph Detector Demo and Astrid Reloaded's main plugin.
+
+Every mod with scripts
+R15. Every script logs with Debug.Trace and the mod's prefix.
+R16. The mod has its own Gameplay Options group with a "Show Debug Messages (PC only)" setting that is Disable by default.
+R17. The mod's document says how to turn on Papyrus logging.
+R18. The scripts are never compiled with the release flag.
+R19. Each script uses the mod's own prefix and namespace, so no two of our mods share a script path.
+
+Mods with dialogue, items or another author's work
+R20. Every conversation and dialogue scene can be left with B, Tab or Esc.
+R21. Most custom items are sold by Marcel Duris at the Trade Authority on the Den.
+R22. A mod built on another author's work has that author's permission on record before any release.
+
+New mods and mods picked for Creations
+R23. Text the player must see is a Message record shown with Show().
+R24. A new builder uses BuildKit.
+
+Every released mod
+R25. FEATURES-&lt;ModName&gt;.md holds all of the mod's text, and README.md is a byte-for-byte copy of it.
+R26. The store text is generated from the FEATURES file, never written by hand.
+
+Every mod that replaces game files
+R27. The mod replaces no vanilla script unless no other route exists and Richard approved it at design time. FEATURES names each replaced script and the mods it conflicts with.
+R28. FEATURES names the kind of every other game file the mod replaces, such as an NPC's face, voice or meshes.
+
+Every mod that adds inventory items
+R29. Every inventory item with a model copies the preview transforms of the vanilla item whose model it reuses, so it doesn't lie flat in the inventory preview.
+</code></pre></details></div>
+  <p>A mod picked for Creations must also meet every rule in "Creations-ready rules" below.</p>
+</section>
+<section id="records-and-scripts" class="cat" style="--h: 98">
+  <h2>Records and scripts</h2>
+  <p>A mod can change the game in two different ways, and each has its own rule.</p>
+  <h3 id="vanilla-records">Vanilla records</h3>
+  <p>A record is an entry in a plugin file, such as a quest, an NPC, a weapon, a cell or a dialogue line. To edit a vanilla record, a plugin carries its own copy of a record that <code>Starfield.esm</code> defines. Only the copy in the plugin that loads last wins, and it wins as a whole record. If two mods edit the same weapon, the later one silently undoes the other's change. Only a patch can join the two.</p>
+  <ul><li><strong>We make no vanilla record edits.</strong> We inject with scripts and use the mod's own records.</li><li><strong>Scripts reach vanilla things from the outside.</strong> A quest of ours can hold an alias that points at a vanilla NPC or object. The alias attaches our script to it without editing its record.</li><li><strong>Items reach vendors by script.</strong> A script of ours adds our items to the vendor's own inventory while the game runs. We never override the vendor's records.</li><li><strong>Add-ons add their own records.</strong> An optional add-on plugin never overrides the records of its core plugin.</li><li><strong>An unavoidable edit is named and explained.</strong> The design says why the edit is needed, and the mod's document names the conflict.</li><li><strong>The audit lists every override.</strong> It runs <code>sf-mod-check find --plugin &lt;esm&gt; --versions</code>. Each override needs a reason or a script-injection fix.</li><li><strong>Dirty edits are defects.</strong> A record copied into the plugin unchanged from its master is removed.</li></ul>
+  <h3 id="vanilla-scripts">Vanilla scripts</h3>
+  <p>A script is a compiled Papyrus file with the <code>.pex</code> extension, and the game's own scripts sit inside its archives. To overwrite a vanilla script, a mod ships a file with the same name. The game then runs that file instead of Bethesda's.</p>
+  <ul><li><strong>A replaced script reaches everything.</strong> Every object that uses the script gets the mod's copy.</li><li><strong>Only one copy can win.</strong> Two mods that replace the same script can't be patched together.</li><li><strong>Game updates are lost.</strong> A game update to that script does nothing until the mod is rebuilt. The rebuild starts from Bethesda's source, which we never share.</li><li><strong>We use our own scripts and events instead.</strong> Our scripts run on our own records. A script of ours can listen for a vanilla event with <code>RegisterForRemoteEvent</code> instead of changing the script that sends it.</li><li><strong>The exception is narrow.</strong> A mod may replace a vanilla script only when no other route exists and Richard approved it at design time. FEATURES then names each replaced script and the mods it conflicts with.</li><li><strong>Other game files are disclosed.</strong> Character mods replace their NPC's face, voice or meshes, which is the point of those mods. FEATURES says which kinds of files they replace.</li></ul>
+  <h3 id="our-own-files-must-not-collide-either">Our own files must not collide either</h3>
+  <ul><li><strong>Each mod has its own prefix and namespace.</strong> Two of our mods never ship the same script path, so they can't overwrite each other's <code>.pex</code> files.</li><li><strong>Ported behavior uses our own code.</strong> When we port another author's behavior, we write our own code and records. The conflict-free rule still holds.</li></ul>
+</section>
+<section id="scripts-and-logging" class="cat" style="--h: 235">
+  <h2>Scripts and logging</h2>
+  <ul><li><strong>Every script logs.</strong> It uses <code>Debug.Trace</code> with the mod's prefix, such as <code>[CleanHit]</code>. A Papyrus log then shows what the mod did.</li><li><strong>Each scripted mod has a debug setting.</strong> The mod gets its own Gameplay Options group with "Show Debug Messages (PC only)". The setting is Disable by default, and BuildKit makes it with <code>GameplayOptions.Debug</code>.</li><li><strong>Console switches don't work.</strong> The console can't find a light plugin's quests or globals by name, so <code>cqf</code> and <code>set</code> switches fail.</li><li><strong>The mod's document explains logging.</strong> It says how to turn on Papyrus logging.</li><li><strong>Records-only mods skip both.</strong> A mod with no scripts gets neither the logging nor the setting until it gains a script.</li><li><strong>We never compile with the release flag.</strong> The <code>-release</code> flag strips every <code>Debug</code> call, including the logging. sf-mod-build never uses it.</li><li><strong>Calls are checked before they're written.</strong> <code>sf-papyrus-ref lookup &lt;Name&gt;</code> shows a call's signature and flags. After a change, <code>sf-papyrus-ref check</code> flags beta-only, debug-only and latent-in-loop calls.</li></ul>
+</section>
+<section id="text-players-read" class="cat" style="--h: 12">
+  <h2>Text players read</h2>
+  <ul><li><strong>Player text uses Message records.</strong> Status, results, warnings and menus are Message records made with BuildKit's <code>Messages.Hud</code> or <code>Messages.Box</code>. The script shows them with <code>Show()</code>.</li><li><strong>Debug messages don't show on Xbox or PlayStation.</strong> <code>Debug.Notification</code> and <code>Debug.MessageBox</code> work only on PC. Debug-only messages behind the setting stay as they are.</li><li><strong>Game text has no parentheses.</strong> Message boxes, menu pages and button labels say things as plain clauses or as a numbered list. A mod's own title keeps its parentheses, and so does the short setting name "Show Debug Messages (PC only)".</li><li><strong>Settings are Enable and Disable.</strong> Our text names a setting's values the way the game's menu shows them, written as Enable and Disable, and never as On and Off.</li></ul>
+</section>
+<section id="gameplay-rules" class="cat" style="--h: 150">
+  <h2>Gameplay rules</h2>
+  <ul><li><strong>Every conversation can be left.</strong> Players leave each conversation and dialogue scene with the controller's B or the keyboard's Tab or Esc, as in vanilla crew talks. A scene that blocks exit is a defect to fix.</li><li><strong>Every item works by itself.</strong> An item that does something when used needs nothing else first. If its questline hasn't begun, the item starts it. The one exception is a quest that only the game can start, with an event such as a flight. The item then waits, tells the player what starts the quest and runs once the game starts it.</li><li><strong>Marcel Duris sells our custom items.</strong> He trades at the Trade Authority on the Den, and our items are not handed out or delivered to the ship. A few items are sold by the vendors players would expect instead.</li><li><strong>The Den's Ship Services Technician sells our ships.</strong></li><li><strong>Faction mods share one name pattern.</strong> Each is called "Faction Quest Completion - &lt;Faction&gt;" and has its own prefix.</li></ul>
+</section>
+<section id="fixing-someone-elses-mod" class="cat" style="--h: 288">
+  <h2>Fixing someone else's mod</h2>
+  <ul><li><strong>The fix matches siblings and vanilla.</strong> We write proper code that behaves like the sibling mods and the game, not like the original's quirks.</li><li><strong>Permission comes first.</strong> The original author's permission must be on record before any release.</li><li><strong>Creations need public permission.</strong> For Bethesda Creations, the permission must name Creations and be public on the original mod's page.</li><li><strong>A bug is proven before we report it.</strong> We test the author's current release, reproduce the bug in the code and prove the code runs. We also rule out our own setup and cross-check with a second method.</li></ul>
+</section>
+<section id="names-versions-and-packages" class="cat" style="--h: 65">
+  <h2>Names, versions and packages</h2>
+  <ul><li><strong>Names follow one pattern.</strong> The plugin is <code>&lt;ModName&gt;.esm</code>, the zip is <code>&lt;ModName&gt;-&lt;version&gt;.zip</code>, and the project folder is <code>&lt;ModName&gt;</code>. No name has spaces.</li><li><strong>Our record names start with Bej.</strong> Every named record a mod adds has an EditorID such as <code>BejVSC_LinkResident</code>: <code>Bej</code>, the mod's short code and a readable name. A modder who types <code>Bej</code> in the Creation Kit's Object Window filter then sees every record we added, and <code>BejVSC</code> shows one mod's. Records with no EditorID don't appear in that window, so the rule doesn't cover them. Placed objects and dialogue lines are such records. Records inherited from another author keep their names. Clean Hit, Astroneer Reloaded, Terrormorph Detector Demo and Astrid Reloaded's main plugin keep the names they had on 2026-12-08. Only records added to them later get <code>Bej</code>. Our package check fails the build on any other record.</li><li><strong>Spikes say so in the name.</strong> A spike's zip is <code>&lt;ModName&gt;-spike-&lt;version&gt;.zip</code>.</li><li><strong>Versions are numbers.</strong> A mod is 0.x while untested and 1.0.0 once it passes. Dates appear only on generated conflict patches and personal-use fixes of others' mods.</li><li><strong>Official endings are forbidden.</strong> A plugin name never ends in <code>-ShatteredSpace.esm</code> or <code>-Constellation.esm</code>. Starfield removes such names from Plugins.txt, and the plugin stops loading.</li><li><strong>A test proved both endings.</strong> On 2026-11-12, plugins with both endings dropped out of Plugins.txt after loading once. The <code>-Constellation.esm</code> ending dropped out even with no Constellation.esm installed.</li><li><strong>Some official-looking endings are safe.</strong> The same test kept <code>-ShatteredSpacePart.esm</code> and <code>-Watchtower.esm</code>.</li><li><strong>More risky names are avoided.</strong> The endings <code>-Starfield</code>, <code>-OldMars</code> and <code>-SFBGS…</code> are untested, so we avoid them too. A name never starts with <code>BlueprintShips-</code>.</li><li><strong>The fix is an Addon name.</strong> We use names such as <code>-ShatteredSpaceAddon.esm</code>.</li><li><strong>A zip holds one plugin.</strong> Each extra plugin gets its own zip, <code>&lt;ModName&gt;-&lt;Part&gt;-&lt;version&gt;.zip</code>.</li><li><strong>Part zips use their own file names.</strong> Every file in a part zip has a name that no sibling zip uses, such as <code>LICENSE-&lt;ModName&gt;-&lt;Part&gt;.txt</code>. Vortex reports "Unresolved file conflicts" when two zips ship the same path, even when the files are identical.</li><li><strong>Zips have no optional folders.</strong> Vortex would install an "Optional" folder as it is, and its plugins would never load.</li><li><strong>Zips carry no Papyrus source.</strong> A zip ships the plugin, its archives, <code>README-&lt;ModName&gt;.md</code> and the license.</li><li><strong>MIT is the default license.</strong> Our own mods use it wherever nothing third-party prevents it.</li></ul>
+</section>
+<section id="build-tools-and-checks" class="cat" style="--h: 202">
+  <h2>Build tools and checks</h2>
+  <ul><li><strong>The build is one command.</strong> The project's <code>build.sh</code> runs <code>sf-mod-build build</code> from the project's <code>sfmod.json</code>. It compiles the scripts, writes the plugin, packs the archive and checks the zip.</li><li><strong>New builders use BuildKit.</strong> BuildKit writes the plugin with <code>PluginWriter.Write</code> and keeps FormIDs in a committed <code>ids.lock.json</code>. It also fills ONAM like the Creation Kit and fixes the EFIF and MUID fields of effects.</li><li><strong>Library versions are pinned.</strong> We use Mutagen 0.54.4 and Spriggit <code>0.41.1-taosecurity.4</code>. The official Spriggit 0.41.0 loses NPC tint layers.</li><li><strong>The gap check runs on every build.</strong> <code>sf-mod-check gap &lt;plugin&gt;</code> must finish with every ERROR fixed.</li><li><strong>Our package check must say OK.</strong> It adds our house rules on top of sf-mod-check.</li><li><strong>Builds use the Steam version.</strong> Builds and vanilla lookups read the Steam copy of the game, not the Xbox PC copy.</li></ul>
+</section>
+<section id="saves-and-testing" class="cat" style="--h: 340">
+  <h2>Saves and testing</h2>
+  <ul><li><strong>Old saves don't matter.</strong> We never keep records, scripts, properties or code only so older saves load cleanly, in released mods too.</li><li><strong>Replaced parts go.</strong> When a build replaces something, the old parts and their FormID lock entries are removed.</li><li><strong>Tests use new characters.</strong> Every unreleased mod is tested with a new character on the Steam version of the game.</li><li><strong>Each mod has its own test plan.</strong> The test follows it, and the results are recorded.</li></ul>
+</section>
+<section id="documents-and-store-pages" class="cat" style="--h: 118">
+  <h2>Documents and store pages</h2>
+  <ul><li><strong>Each released mod has one document.</strong> <code>FEATURES-&lt;ModName&gt;.md</code> holds all of the mod's text.</li><li><strong>The README is a copy.</strong> <code>README.md</code> matches the FEATURES file byte for byte, and the build stops when they differ.</li><li><strong>Store text is generated.</strong> Our store-text generator makes the Nexus text, the Creations text and the short description from FEATURES. Nobody writes them by hand.</li><li><strong>Store text follows one format.</strong> Every Nexus and Creations description uses the same sections in the same order. It says "None." in a section that doesn't apply, names no mod version, and uses the Oxford comma.</li><li><strong>Known issues are listed.</strong> Each known issue that ships gets a line in the FEATURES file's "Known issues" section.</li><li><strong>Nexus comes first.</strong> A mod is released on Nexus Mods first, and on Bethesda Creations later when it qualifies.</li></ul>
+</section>
+<section id="creations-ready-rules" class="cat" style="--h: 255">
+  <h2>Creations-ready rules</h2>
+  <p>These rules apply to new mods. An existing mod follows them only when Richard picks it for Bethesda Creations.</p>
+  <ul><li><strong>Creations use no SFSE, DLL or INI.</strong> A Creation may require only masters that are on Creations, such as the base game and its DLC.</li><li><strong>Other mods are optional in code.</strong> The script checks for them with <code>Game.IsPluginInstalled</code>.</li><li><strong>Player text uses Message records.</strong> <code>Debug.Trace</code> and the debug setting stay, and the description says they are PC-only.</li><li><strong>Audio is made for every platform.</strong> The Creation Kit makes the PC, Xbox and PS5 versions from WAV sources. Otherwise the mod uses the game's own audio.</li><li><strong>Creations get an Xbox archive.</strong> Setting <code>"xbox": true</code> in <code>sfmod.json</code> builds <code>&lt;ModName&gt; - Main_xbox.ba2</code>. Then our package check's Creations mode must pass.</li><li><strong>Bethesda's Community Standards apply.</strong> A Creation has no adult content and nothing built on other companies' work.</li><li><strong>Free Creations stay free.</strong> They offer no paid access and ask for no donations.</li></ul>
+</section>
+
+<footer><p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p><p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media. Claude, Anthropic's AI model, used in Claude Code, helped write this page. Richard builds these mods with his <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools</a>.</p><p>The source is at <a href="https://github.com/taosecurity/starfield-mod-design-rules" target="_blank" rel="noopener">github.com/taosecurity/starfield-mod-design-rules</a>.</p></footer>
+</main>
+</div>
+<script>
+/* Menu highlight (2026-11-29)
+   Lights the menu link of the section in view. It is the same script on every Richard Presents page. Inline it in a <script> at the end of <body>;
+   it has no dependencies and changes nothing but the links' "active" class and aria-current.
+
+   Settings, as attributes on the menu element (all optional):
+     data-spy="a.sec"      which links inside the menu take part (default: every a[href^="#"]). A page can use
+                           a.sec so the indented card links never light up.
+     data-spy-line="100"   how far from the top of the window, in px, a section's top must reach to count as
+                           "in view" (default 100). Keep it larger than the sections' scroll-margin-top, so a
+                           menu click always lights the section it jumped to.
+   The menu element is the first element with a data-spy attribute, or else the first .toc.
+
+   window.houseSpy.refresh() asks for a fresh check. The script already rechecks after scrolling, resizing,
+   an address-bar change, any change in the page's size (a search that hides rows or sections, a fold that
+   opens, a chart that draws) and any change to a section's hidden, class or style attribute, so a page
+   rarely needs it. */
+(function () {
+  'use strict';
+  // At the end of <body> it starts at once; anywhere earlier it waits for the page to be parsed.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var menu = document.querySelector('[data-spy]') || document.querySelector('.toc');
+    if (!menu) return;
+    var sel = menu.getAttribute('data-spy') || 'a[href^="#"]';
+    var line = parseFloat(menu.getAttribute('data-spy-line'));
+    if (!(line >= 0)) line = 100;
+    var found;
+    try { found = [].slice.call(menu.querySelectorAll(sel)); } catch (err) { return; }   // a bad selector turns it off, quietly
+
+    function byId(raw) {   // an id as written, or as the address bar percent-encodes it
+      var el = document.getElementById(raw);
+      if (!el) { try { el = document.getElementById(decodeURIComponent(raw)); } catch (err) { el = null; } }
+      return el;
+    }
+    var pairs = [], targets = [];   // pairs: each taking-part link and its section; targets: the sections, in page order
+    found.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+      var t = byId(href.slice(1));
+      if (!t) return;
+      pairs.push({ a: a, t: t });
+      if (targets.indexOf(t) < 0) targets.push(t);
+    });
+    if (!targets.length) return;
+    targets.sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; });   // 4 = y follows x
+
+    // A section a search or filter has hidden (display: none, on itself or a parent) has no boxes; it is never lit.
+    function shown(t) { return t.getClientRects().length > 0; }
+
+    // The section the address bar points at (a menu click, Back/Forward or a shared link sets it), if it is on screen.
+    // The hash may name the section itself or anything inside it.
+    function hashSection(vis) {
+      var el = location.hash.length > 1 ? byId(location.hash.slice(1)) : null;
+      while (el && vis.indexOf(el) < 0) el = el.parentElement;
+      if (!el) return null;
+      var r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0 ? el : null;
+    }
+
+    var current, queued = false;   // current starts undefined, so the first check always sets the links
+    function update() {
+      queued = false;
+      var vis = targets.filter(shown), cur = null;
+      if (vis.length) {
+        cur = vis[0];
+        for (var i = 0; i < vis.length; i++) { if (vis[i].getBoundingClientRect().top <= line) cur = vis[i]; }
+        // At the very bottom the sections near the end can't reach the line: light the one the reader jumped to if it
+        // is on screen, else the last one. Not when the whole page fits.
+        var h = document.documentElement.scrollHeight;
+        var bottom = h > window.innerHeight && Math.ceil(window.innerHeight + window.scrollY) >= h - 4;
+        if (bottom) {
+          // only a jump to a section after the one at the line counts; an old jump the reader scrolled past doesn't
+          var jumped = hashSection(vis);
+          cur = jumped && vis.indexOf(jumped) > vis.indexOf(cur) ? jumped : vis[vis.length - 1];
+        }
+      }
+      if (cur === current) return;
+      current = cur;
+      pairs.forEach(function (p) {
+        var on = p.t === cur;
+        p.a.classList.toggle('active', on);
+        if (on) p.a.setAttribute('aria-current', 'location'); else p.a.removeAttribute('aria-current');
+      });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+    window.addEventListener('hashchange', queue);
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(queue);
+      targets.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); });
+    }
+    window.houseSpy = { refresh: queue };
+    update();
+  }
+})();
+
+</script>
+<script>
+/* Hide menu (2026-12-09)
+   Lets the reader hide the left menu so the page gets the whole width, which helps wide tables. It adds a
+   "Hide menu" button at the top of the menu (.toc) and, while the menu is hidden, a "Show menu" button at the
+   top of <main>. Any other element on the page with a data-menu-toggle attribute also toggles it and shows
+   "Hide menu" or "Show menu" to match. The choice is remembered for each page in localStorage when the browser
+   allows it, and the page works the same without it. At 860px and below the menu is a row of chips above the
+   page, so the buttons are not shown there.
+
+   Inline it in a <script> at the end of <body>, after spy.js. It needs the "Hide menu" block of house.css.
+   window.houseMenu.hide(), .show() and .toggle() let a page's own script change it. */
+(function () {
+  'use strict';
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function start() {
+    var root = document.documentElement;
+    var toc = document.querySelector('.layout > .toc') || document.querySelector('.toc');
+    var main = document.querySelector('main');
+    if (!toc || !main || window.houseMenu) return;
+    var key = 'house-nomenu:' + location.pathname;
+    var hideBtn = button('Hide menu', 'menu-toggle');
+    var showBtn = button('Show menu', 'menu-show');
+    toc.insertBefore(hideBtn, toc.firstChild);
+    main.insertBefore(showBtn, main.firstChild);
+    var extra = [].slice.call(document.querySelectorAll('[data-menu-toggle]'));
+    extra.forEach(function (b) { b.addEventListener('click', toggle); });
+
+    function button(text, cls) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = cls;
+      b.textContent = text;
+      b.addEventListener('click', function () { toggle(); (root.classList.contains('nomenu') ? showBtn : hideBtn).focus(); });
+      return b;
+    }
+    function apply(off) {
+      root.classList.toggle('nomenu', off);
+      extra.forEach(function (b) {
+        b.textContent = off ? 'Show menu' : 'Hide menu';
+        b.setAttribute('aria-pressed', off ? 'true' : 'false');
+      });
+      if (window.houseSpy && window.houseSpy.refresh) window.houseSpy.refresh();
+    }
+    function set(off) {
+      apply(off);
+      try { localStorage.setItem(key, off ? '1' : '0'); } catch (err) { /* storage blocked: the choice lasts until the page is closed */ }
+    }
+    function toggle() { set(!root.classList.contains('nomenu')); }
+
+    var saved = false;
+    try { saved = localStorage.getItem(key) === '1'; } catch (err) { saved = false; }
+    apply(saved);
+    window.houseMenu = { hide: function () { set(true); }, show: function () { set(false); }, toggle: toggle };
+  }
+})();
+
+</script>
+<script>
+
+(function () {
+  function fallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function show(btn, code, ok) {
+    var status = btn.parentNode.querySelector('.copystatus');
+    if (!ok) {
+      code.closest('details').open = true;
+      var r = document.createRange(); r.selectNodeContents(code);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    status.textContent = ok ? 'Copied' : 'The text is selected below. Press Ctrl+C to copy it.';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () { status.textContent = ''; }, 4000);
+  }
+  document.querySelectorAll('.copybtn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = document.getElementById(btn.getAttribute('data-copy'));
+      var text = code.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { show(btn, code, true); },
+          function () { show(btn, code, fallback(text)); });
+      } else {
+        show(btn, code, fallback(text));
+      }
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
