@@ -1,6 +1,6 @@
 # Mod Design Rules
 
-This page lists the standing rules for every Starfield mod that Richard Bejtlich builds or fixes with Claude Code. It starts with nine design tenets, gives 29 numbered requirements a mod must meet before a test and a release, and explains the reasons behind them.
+This page lists the standing rules for every Starfield mod that Richard Bejtlich builds or fixes with Claude Code. It starts with ten design tenets, gives 29 numbered requirements a mod must meet before a test and a release, and explains the reasons behind them.
 
 **View it here:** https://taosecurity.github.io/starfield-mod-design-rules/
 
@@ -16,7 +16,7 @@ Say you want to know why our mods never edit a vanilla record.
 
 ## What's on the page
 
-- **Design tenets.** The nine goals every mod and tool aims for, with a Copy button.
+- **Design tenets.** The ten goals every mod and tool aims for, with a Copy button.
 - **The rules at a glance.** One diagram of the path from design to test, and the short version of the rules.
 - **Requirements.** R1 to R29, grouped by the kind of mod, each with how it is checked, and a Copy button for the list.
 - **The details.** Records and scripts, logging, text players read, gameplay, fixing someone else's mod, names and packages, build tools, saves and testing, documents and store pages, and the Creations-ready rules.
