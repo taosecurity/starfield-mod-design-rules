@@ -30,11 +30,11 @@
 <li><a class="sec edge h340" href="#saves-and-testing">Saves and testing</a></li>
 <li><a class="sec edge h118" href="#documents-and-store-pages">Documents and store pages</a></li>
 <li><a class="sec edge h255" href="#creations-ready-rules">Creations-ready rules</a></li>
-<li><a class="sec edge h32" href="#credits">Credits and license</a></li>
+<li><a class="sec edge h32" href="#credits">About this page</a></li>
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">Starfield mod rules &middot; page built 2026-12-21</p>
+  <p class="eyebrow">29 requirements &middot; 10 tenets &middot; Starfield mod rules &middot; page built 2026-12-24</p>
   <div class="titlebar"><h1>Mod Design Rules</h1></div>
   <p class="lede">These are the standing rules for every Starfield mod that Richard Bejtlich builds or fixes with Claude Code, Anthropic's AI coding tool. They were checked against our current rules on 2026-12-13. This page is a summary for reading, and the rule files that Claude follows hold the full detail.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -49,7 +49,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools.</li><li><strong>2026-12-17.</strong> The pinned Mutagen version is now 0.55.0, and the pinning rule links to coding rule C10.</li><li><strong>2026-12-17.</strong> The design tenets now link to the new Coding Design Rules page, which covers how the code behind our mods, tools and pages is written.</li></ul><details class="news-older"><summary>Earlier changes (1)</summary><ul><li><strong>2026-12-13.</strong> This page is new. It lists the standing rules for every Starfield mod Richard builds or fixes, and the requirements each mod must meet before a test and a release.</li></ul></details></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-24.</strong> The page now matches the other Richard Presents pages: the line at the top always has the same order, the last panel is About this page, and the footer links to the place to report a mistake.</li><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools.</li><li><strong>2026-12-17.</strong> The pinned Mutagen version is now 0.55.0, and the pinning rule links to coding rule C10.</li></ul><details class="news-older"><summary>Earlier changes (2)</summary><ul><li><strong>2026-12-17.</strong> The design tenets now link to the new Coding Design Rules page, which covers how the code behind our mods, tools and pages is written.</li><li><strong>2026-12-13.</strong> This page is new. It lists the standing rules for every Starfield mod Richard builds or fixes, and the requirements each mod must meet before a test and a release.</li></ul></details></section>
 
 <div class="lead"><section id="design-tenets" class="cat h45">
   <h2>Design tenets</h2>
@@ -238,13 +238,13 @@ R29. Every inventory item with a model copies the preview transforms of the vani
   <h2>Creations-ready rules</h2>
   <p>These rules apply to new mods. An existing mod follows them only when Richard picks it for Bethesda Creations.</p>
   <ul><li><strong>Creations use no SFSE, DLL or INI.</strong> A Creation may require only masters that are on Creations, such as the base game and its DLC.</li><li><strong>Other mods are optional in code.</strong> The script checks for them with <code>Game.IsPluginInstalled</code>.</li><li><strong>Player text uses Message records.</strong> <code>Debug.Trace</code> and the debug setting stay, and the description says they are PC-only.</li><li><strong>Audio is made for every platform.</strong> The Creation Kit makes the PC, Xbox and PS5 versions from WAV sources. Otherwise the mod uses the game's own audio.</li><li><strong>Creations get an Xbox archive.</strong> Setting <code>"xbox": true</code> in <code>sfmod.json</code> builds <code>&lt;ModName&gt; - Main_xbox.ba2</code>. Then our package check's Creations mode must pass.</li><li><strong>Bethesda's Community Standards apply.</strong> A Creation has no adult content and nothing built on other companies' work.</li><li><strong>Free Creations stay free.</strong> They offer no paid access and ask for no donations.</li></ul>
-</section><section class="cat h32" id="credits"><h2>Credits and license</h2><p>Claude, Anthropic's AI model, used in Claude Code, helped write this page. Richard builds these mods with his <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools</a>.</p></section></div>
+</section><section class="cat about h32" id="credits"><h2>About this page</h2><p>Claude, Anthropic's AI model, used in Claude Code, helped write this page. Richard builds these mods with his <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools</a>.</p><p>The page code is under the MIT license. Starfield and its names, text and data belong to their owners.</p></section></div>
 
 
 <footer>
   <p><a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a> of Richard Presents Starfield Essentials made this page: <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">youtube.com/@RichardBejtlich</a>.</p>
   <p>This is an unofficial page, not made or endorsed by Bethesda. Starfield is a trademark of ZeniMax Media.</p>
-  <p>The source is at <a href="https://github.com/taosecurity/starfield-mod-design-rules" target="_blank" rel="noopener">github.com/taosecurity/starfield-mod-design-rules</a>.</p>
+  <p>The source is at <a href="https://github.com/taosecurity/starfield-mod-design-rules" target="_blank" rel="noopener">github.com/taosecurity/starfield-mod-design-rules</a>. Found a mistake? <a href="https://github.com/taosecurity/starfield-mod-design-rules/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
 </footer>
 </main>
 </div>

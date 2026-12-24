@@ -9,6 +9,13 @@
   "spy.js": "assets/spy.4c040438c5.js"
  },
  "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+ "facts": {
+  "counts": [
+   "29 requirements",
+   "10 tenets"
+  ],
+  "game": ""
+ },
  "files": [
   ".nojekyll",
   "assets/house.1b1444414a.css",
@@ -20,12 +27,12 @@
   "assets/spy.4c040438c5.js",
   "index.html"
  ],
- "fingerprint": "sha256:3fc81adbd1cd0ac1980f81ca8948f7428576371e025005e7d53db3271c6ad5bb",
+ "fingerprint": "sha256:d81086e9fb166e482ef027c150d964b23b403fc0c4a48f8bf3500107c9e527e2",
  "kit": "1",
  "pages": {
   "index.html": {
-   "date": "2026-12-21",
-   "hash": "3eb4b3baaa9326c45dcfbfba0af49513659ded2905ade0e51128e220ca52359e"
+   "date": "2026-12-24",
+   "hash": "9afa8197c5be693737e7c56a2306f5be12ff1c375bbb9cf3b1779a554caba531"
   }
  },
  "schema": 1
