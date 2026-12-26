@@ -60,7 +60,7 @@
     <li>Need help with Richard's mods? Visit <a href="https://taosecurity.github.io/starfield-help-richard-help-you/" target="_blank" rel="noopener">Help Richard Help You</a>. Read Richard's <a href="https://taosecurity.github.io/starfield-pmt-guide/" target="_blank" rel="noopener">Public Modding Tools guide</a>.</li>
   </ul>
 </section>
-<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-24.</strong> The page now matches the other Richard Presents pages: the line at the top always has the same order, the last panel is About this page, and the footer links to the place to report a mistake.</li><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools.</li><li><strong>2026-12-17.</strong> The pinned Mutagen version is now 0.55.0, and the pinning rule links to coding rule C10.</li></ul><details class="news-older"><summary>Earlier changes (2)</summary><ul><li><strong>2026-12-17.</strong> The design tenets now link to the new Coding Design Rules page, which covers how the code behind our mods, tools and pages is written.</li><li><strong>2026-12-13.</strong> This page is new. It lists the standing rules for every Starfield mod Richard builds or fixes, and the requirements each mod must meet before a test and a release.</li></ul></details></section>
+<section id="whats-new" class="cat news h25"><h2>What&#x27;s new</h2><ul><li><strong>2026-12-25.</strong> Requirements R1, R15, R16, R27 and R28 now say how our package check tests them. It fails the build when it finds a vanilla edit, a missing log, a missing debug setting or a replaced game file that the rules don&#x27;t allow.</li><li><strong>2026-12-24.</strong> The page now matches the other Richard Presents pages: the line at the top always has the same order, the last panel is About this page, and the footer links to the place to report a mistake.</li><li><strong>2026-12-21.</strong> The menu now starts with a link to the <a href="https://taosecurity.github.io/" target="_blank" rel="noopener">Richard Presents Development Hub</a>, which lists Richard&#x27;s other Starfield sites and tools.</li></ul><details class="news-older"><summary>Earlier changes (3)</summary><ul><li><strong>2026-12-17.</strong> The pinned Mutagen version is now 0.55.0, and the pinning rule links to coding rule C10.</li><li><strong>2026-12-17.</strong> The design tenets now link to the new Coding Design Rules page, which covers how the code behind our mods, tools and pages is written.</li><li><strong>2026-12-13.</strong> This page is new. It lists the standing rules for every Starfield mod Richard builds or fixes, and the requirements each mod must meet before a test and a release.</li></ul></details></section>
 
 <div class="lead"><section id="design-tenets" class="cat h45">
   <h2>Design tenets</h2>
@@ -93,7 +93,7 @@
   <div class="frame"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
 <tbody>
-<tr><td>R1</td><td>The mod edits no vanilla records. An edit that can't be avoided is named in the design, and the mod's document names the conflict.</td><td>The pre-release audit lists every override with <a href="https://github.com/taosecurity/sf-mod-check" target="_blank" rel="noopener">sf-mod-check</a>.</td></tr>
+<tr><td>R1</td><td>The mod edits no vanilla records. An edit that can't be avoided is named in the design, and the mod's document names the conflict.</td><td>Our package check fails the build on an edit of a vanilla record that the mod's list of approved edits doesn't name. The pre-release audit also lists every override with <a href="https://github.com/taosecurity/sf-mod-check" target="_blank" rel="noopener">sf-mod-check</a>.</td></tr>
 <tr><td>R2</td><td>The plugin holds no dirty edits, meaning no records copied unchanged from a master.</td><td>The pre-release audit</td></tr>
 <tr><td>R3</td><td>The plugin is named <code>&lt;ModName&gt;.esm</code>, with no spaces.</td><td>The design review</td></tr>
 <tr><td>R4</td><td>The plugin name never ends in <code>-ShatteredSpace.esm</code> or <code>-Constellation.esm</code>, because Starfield removes such plugins from Plugins.txt. It also avoids the untested endings <code>-Starfield</code>, <code>-OldMars</code> and <code>-SFBGS…</code>, and it doesn't start with <code>BlueprintShips-</code>. An Addon ending such as <code>-ShatteredSpaceAddon.esm</code> is safe.</td><td>Our package check refuses such names.</td></tr>
@@ -112,8 +112,8 @@
   <div class="frame"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
 <tbody>
-<tr><td>R15</td><td>Every script logs with <code>Debug.Trace</code> and the mod's prefix.</td><td>The pre-release audit reads every script.</td></tr>
-<tr><td>R16</td><td>The mod has its own Gameplay Options group with a "Show Debug Messages (PC only)" setting that is Disable by default.</td><td>The pre-release audit</td></tr>
+<tr><td>R15</td><td>Every script logs with <code>Debug.Trace</code> and the mod's prefix.</td><td>Our package check fails the build on a script that doesn't log. A script passes if it calls <code>Debug.Trace</code>, or calls or extends one of the mod's scripts that does. The only exceptions are scripts with no code and another author's scripts that Richard approved. The pre-release audit looks for the prefix in the test logs.</td></tr>
+<tr><td>R16</td><td>The mod has its own Gameplay Options group with a "Show Debug Messages (PC only)" setting that is Disable by default.</td><td>Our package check fails the build when a mod with scripts lacks the setting, or the setting isn't Disable by default or isn't in the mod's own group.</td></tr>
 <tr><td>R17</td><td>The mod's document says how to turn on Papyrus logging.</td><td>The pre-release audit</td></tr>
 <tr><td>R18</td><td>The scripts are never compiled with the release flag.</td><td>sf-mod-build never uses it.</td></tr>
 <tr><td>R19</td><td>Each script uses the mod's own prefix and namespace, so no two of our mods share a script path.</td><td>The design review</td></tr>
@@ -144,8 +144,8 @@
   <div class="frame"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
 <tbody>
-<tr><td>R27</td><td>The mod replaces no vanilla script unless no other route exists and Richard approved it at design time. FEATURES names each replaced script and the mods it conflicts with.</td><td><code>sf-mod-check triage</code>, run by the build and the pre-release audit</td></tr>
-<tr><td>R28</td><td>FEATURES names the kind of every other game file the mod replaces, such as an NPC's face, voice or meshes.</td><td><code>sf-mod-check triage</code>, run by the build and the pre-release audit</td></tr>
+<tr><td>R27</td><td>The mod replaces no vanilla script unless no other route exists and Richard approved it at design time. FEATURES names each replaced script and the mods it conflicts with.</td><td>Our package check runs <code>sf-mod-check triage</code> and fails the build on a replaced script that FEATURES doesn't name. The pre-release audit checks Richard's approval and the named conflicts.</td></tr>
+<tr><td>R28</td><td>FEATURES names the kind of every other game file the mod replaces, such as an NPC's face, voice or meshes.</td><td>Our package check runs <code>sf-mod-check triage</code> and fails the build on a replaced file whose kind FEATURES doesn't name. The pre-release audit runs it too.</td></tr>
 </tbody></table></div>
   <h3 id="every-mod-that-adds-inventory-items">Every mod that adds inventory items</h3>
   <div class="frame"><table>
