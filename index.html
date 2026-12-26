@@ -45,7 +45,7 @@
 </ul></nav>
 <main>
 <header id="top">
-  <p class="eyebrow">29 requirements &middot; 10 tenets &middot; Starfield mod rules &middot; page built 2026-12-25</p>
+  <p class="eyebrow">29 requirements &middot; 10 tenets &middot; Starfield mod rules &middot; page built 2026-12-26</p>
   <div class="titlebar"><h1>Mod Design Rules</h1></div>
   <p class="lede">These are the standing rules for every Starfield mod that Richard Bejtlich builds or fixes with Claude Code, Anthropic's AI coding tool. They were checked against our current rules on 2026-12-13. This page is a summary for reading, and the rule files that Claude follows hold the full detail.</p>
   <p class="byline">By <a href="https://github.com/taosecurity" target="_blank" rel="noopener">Richard Bejtlich</a>, <a href="https://www.youtube.com/@RichardBejtlich" target="_blank" rel="noopener">Richard Presents Starfield Essentials</a> on YouTube</p>
@@ -64,7 +64,7 @@
 
 <div class="lead"><section id="design-tenets" class="cat h45">
   <h2>Design tenets</h2>
-  <p>These tenets apply to every mod and every tool we make. They were written down on 2026-12-03, and every rule and requirement on this page serves at least one of them. The same tenets guide the <a href="https://taosecurity.github.io/starfield-coding-design-rules/" target="_blank" rel="noopener">Coding Design Rules</a>, which cover how the code behind our mods, tools and pages is written.</p>
+  <p>These tenets apply to every mod and every tool we make. They were written down on 2026-12-03, and every rule and requirement on this page serves at least one of them. The same tenets guide the <a href="https://taosecurity.github.io/starfield-coding-design-rules/" target="_blank" rel="noopener">Coding Design Rules</a>, which cover how the code behind our mods, tools and pages is written. The tenets are what every mod and tool aims for. The requirements table below shows which of them a tool checks, which a person checks, and which rest on judgement.</p>
   <ol><li><strong>It works.</strong> It does what it says in normal use, and we prove that with logs and tests before a release. We don't chase every edge case.</li><li><strong>It plays well with others.</strong> Our mods change no vanilla records and add their own records instead. Our tools only read your files unless you ask them to change something.</li><li><strong>It's safe.</strong> It has no obvious security holes. Our tools make no network connections unless fetching data is their job, and we share no game code anywhere.</li><li><strong>You can see what it does.</strong> Every scripted mod logs, and every tool has a log option. One document tells the whole story of each mod.</li><li><strong>A stranger can use it.</strong> We write in plain language and full sentences. Our steps work without anything of ours installed.</li><li><strong>It's consistent.</strong> Our projects use the same names, patterns and behavior, and our mods match the behavior of the vanilla game.</li><li><strong>It stays lean.</strong> We keep nothing only so that old saves load, and a new build removes whatever it replaces.</li><li><strong>Include uninstall options.</strong> Where possible, make it easy for players to remove our mod in a clean manner that preserves game stability.</li><li><strong>It respects other authors.</strong> We comply with every license that applies to our work. We get the original author's permission on record before we release a change to their work, and we credit them. We prove a bug before we report it.</li><li><strong>We contribute to the community.</strong> We release our work as open source code whenever the project allows.</li></ol>
   <div class="copybox"><div class="copyrow"><button type="button" class="copybtn" data-copy="copytext-1">Copy all 10 tenets</button><span class="copystatus" role="status" aria-live="polite"></span></div>
 <details class="copytext"><summary>Show the text that the button copies (10 items)</summary><pre><code id="copytext-1">Design tenets from the Mod Design Rules page
@@ -83,7 +83,7 @@
 </section>
 <section id="the-rules-at-a-glance" class="cat h182 routine">
   <h2>The rules at a glance</h2>
-  <figure class="flow"><figcaption id="flow-1">Every mod goes from a conflict-free design through the build checks to an audit and a test with a new character.</figcaption><ol aria-labelledby="flow-1"><li class="step w215"><span class="who"><b>1</b> Claude</span><span>Claude reads the project's notes and the rules on this page before designing.</span></li><li class="step w215"><span class="who"><b>2</b> Claude</span><span>Claude lists every vanilla record and vanilla script the design would touch.</span></li><li class="step w215"><span class="who"><b>3</b> Claude</span><span>Claude finds a way to do each one with the mod's own records and scripts.</span></li><li class="step w215"><span class="who"><b>4</b> Claude</span><span>If a vanilla edit can't be avoided, Claude says so, and the mod's document names the conflict.</span></li><li class="step w150"><span class="who"><b>5</b> Automatic</span><span>The build compiles the scripts without the release flag, writes the plugin with BuildKit and runs the gap check.</span></li><li class="step w150"><span class="who"><b>6</b> Automatic</span><span>Our package check checks the names, the zips, the mod's document and the other house rules.</span></li><li class="step w215"><span class="who"><b>7</b> Claude</span><span>Before a release, a pre-release audit looks for vanilla edits, stuck states, exploits and text problems.</span></li><li class="step w32"><span class="who"><b>8</b> Richard</span><span>Richard tests the build with a new character and records the results.</span></li></ol><div class="legend"><span class="lg w215">Claude</span><span class="lg w150">Automatic</span><span class="lg w32">Richard</span></div></figure>
+  <figure class="flow"><figcaption id="flow-1">Every mod goes from a conflict-free design through the build checks to an audit and a test with a new character.</figcaption><ol aria-labelledby="flow-1"><li class="step w215"><span class="who"><b>1</b> Claude</span><span>Claude reads the project's notes and the rules on this page before designing.</span></li><li class="step w215"><span class="who"><b>2</b> Claude</span><span>Claude lists every vanilla record and vanilla script the design would touch.</span></li><li class="step w215"><span class="who"><b>3</b> Claude</span><span>Claude finds a way to do each one with the mod's own records and scripts.</span></li><li class="step w215"><span class="who"><b>4</b> Claude</span><span>If a vanilla edit can't be avoided, Claude says so, and the mod's document names the conflict.</span></li><li class="step w150"><span class="who"><b>5</b> Automatic</span><span>The build compiles the scripts without the release flag, writes the plugin with BuildKit and runs the gap check.</span></li><li class="step w150"><span class="who"><b>6</b> Automatic</span><span>Our package check checks the names, the zips, the mod's document and the other house rules.</span></li><li class="step w215"><span class="who"><b>7</b> Claude</span><span>Before a major release, a pre-release audit looks for vanilla edits, stuck states, exploits and text problems. Not every release gets one.</span></li><li class="step w32"><span class="who"><b>8</b> Richard</span><span>Richard tests the build with a new character and records the results.</span></li></ol><div class="legend"><span class="lg w215">Claude</span><span class="lg w150">Automatic</span><span class="lg w32">Richard</span></div></figure>
   <ul><li><strong>The design is conflict-free.</strong> The mod edits no vanilla records, and it replaces a vanilla script only when nothing else works and Richard agreed. It adds its own records and scripts and attaches them to the game from the outside.</li><li><strong>Every scripted mod logs.</strong> Each script logs with <code>Debug.Trace</code> and the mod's prefix. The messages appear only when the "Show Debug Messages (PC only)" setting is Enable, and it is Disable by default.</li><li><strong>Player text uses Message records.</strong> Text the player sees comes from Message records, so it also works on Xbox and PlayStation.</li><li><strong>Names and packages follow fixed patterns.</strong> A plugin is named <code>&lt;ModName&gt;.esm</code>, and a zip holds at most one plugin. Versions are numbers, and no Papyrus source ships in a zip.</li><li><strong>Players never get stuck.</strong> Every conversation can be left with B, Tab or Esc, and every item works by itself.</li><li><strong>Old saves don't matter.</strong> We test with new characters and remove whatever a new build replaces.</li><li><strong>Each mod has one document.</strong> The FEATURES file holds all of a mod's text. The README and the store pages are made from it.</li></ul>
 </section>
 <section id="requirements" class="cat h320">
@@ -95,17 +95,17 @@
 <tbody>
 <tr><td>R1</td><td>The mod edits no vanilla records. An edit that can't be avoided is named in the design, and the mod's document names the conflict.</td><td>Our package check fails the build on an edit of a vanilla record that the mod's list of approved edits doesn't name. The pre-release audit also lists every override with <a href="https://github.com/taosecurity/sf-mod-check" target="_blank" rel="noopener">sf-mod-check</a>.</td></tr>
 <tr><td>R2</td><td>The plugin holds no dirty edits, meaning no records copied unchanged from a master.</td><td>The pre-release audit</td></tr>
-<tr><td>R3</td><td>The plugin is named <code>&lt;ModName&gt;.esm</code>, with no spaces.</td><td>The design review</td></tr>
+<tr><td>R3</td><td>The plugin is named <code>&lt;ModName&gt;.esm</code>, with no spaces.</td><td>It is in our build instructions, and no tool checks it.</td></tr>
 <tr><td>R4</td><td>The plugin name never ends in <code>-ShatteredSpace.esm</code> or <code>-Constellation.esm</code>, because Starfield removes such plugins from Plugins.txt. It also avoids the untested endings <code>-Starfield</code>, <code>-OldMars</code> and <code>-SFBGS…</code>, and it doesn't start with <code>BlueprintShips-</code>. An Addon ending such as <code>-ShatteredSpaceAddon.esm</code> is safe.</td><td>Our package check refuses such names.</td></tr>
-<tr><td>R5</td><td>Each zip holds at most one plugin, and it has no "Optional" folders.</td><td><a href="https://github.com/taosecurity/sf-mod-build" target="_blank" rel="noopener">sf-mod-build</a> and our package check</td></tr>
-<tr><td>R6</td><td>Every file in a part zip has a name that no sibling zip uses, such as <code>LICENSE-&lt;ModName&gt;-&lt;Part&gt;.txt</code>.</td><td>Our zip-splitting script names the part documents.</td></tr>
-<tr><td>R7</td><td>The zip is named <code>&lt;ModName&gt;-&lt;version&gt;.zip</code>, and the version is a number.</td><td>The design review</td></tr>
+<tr><td>R5</td><td>Each zip holds at most one plugin, and it has no "Optional" folders.</td><td><a href="https://github.com/taosecurity/sf-mod-build" target="_blank" rel="noopener">sf-mod-build</a> writes one zip per plugin, and our package check fails the build on a zip with more than one. No tool looks for "Optional" folders.</td></tr>
+<tr><td>R6</td><td>Every file in a part zip has a name that no sibling zip uses, such as <code>LICENSE-&lt;ModName&gt;-&lt;Part&gt;.txt</code>.</td><td>sf-mod-build gives each part's license its own name, and it warns when two of a mod's zips list the same file name. The warning doesn't stop the build.</td></tr>
+<tr><td>R7</td><td>The zip is named <code>&lt;ModName&gt;-&lt;version&gt;.zip</code>, and the version is a number.</td><td>sf-mod-build gives the zip this name unless the project sets another, and it refuses a version that isn't a number.</td></tr>
 <tr><td>R8</td><td>The zip carries no Papyrus source.</td><td>Our package check</td></tr>
 <tr><td>R9</td><td>The mod is built against the Steam version of the game with pinned tool versions.</td><td>sf-mod-build and our list of pinned tools</td></tr>
 <tr><td>R10</td><td>The gap check finishes with every ERROR fixed.</td><td><code>sf-mod-check gap</code>, run by the build</td></tr>
 <tr><td>R11</td><td>Our package check says OK.</td><td>Our package check, which runs <code>sf-mod-check release</code> and adds our house rules</td></tr>
-<tr><td>R12</td><td>The mod keeps no records, scripts or code only for older saves.</td><td>The design review and the pre-release audit</td></tr>
-<tr><td>R13</td><td>Every test uses a new character and follows the mod's test plan.</td><td>The test plan</td></tr>
+<tr><td>R12</td><td>The mod keeps no records, scripts or code only for older saves.</td><td>It is in our build instructions, and no tool checks it. The pre-release audit lists records the mod never uses, which can include such leftovers.</td></tr>
+<tr><td>R13</td><td>Every test uses a new character and follows the mod's test plan.</td><td>Most of our test plans ask for a new character. This rests on the judgement of the plan's writer, and no tool checks it.</td></tr>
 <tr><td>R14</td><td>Every named record the mod adds has an EditorID that starts with <code>Bej</code> plus the mod's short code, such as <code>BejVSC_LinkResident</code>. The Creation Kit's Object Window filter <code>Bej</code> then finds all of our records. The mod's <code>bej-exceptions.txt</code> lists records inherited from another author. It also holds the legacy names of Clean Hit, Astroneer Reloaded, Terrormorph Detector Demo and Astrid Reloaded's main plugin.</td><td>Our package check fails the build on any other record.</td></tr>
 </tbody></table></div>
   <h3 id="every-mod-with-scripts">Every mod with scripts</h3>
@@ -114,31 +114,31 @@
 <tbody>
 <tr><td>R15</td><td>Every script logs with <code>Debug.Trace</code> and the mod's prefix.</td><td>Our package check fails the build on a script that doesn't log. A script passes if it calls <code>Debug.Trace</code>, or calls or extends one of the mod's scripts that does. The only exceptions are scripts with no code and another author's scripts that Richard approved. The pre-release audit looks for the prefix in the test logs.</td></tr>
 <tr><td>R16</td><td>The mod has its own Gameplay Options group with a "Show Debug Messages (PC only)" setting that is Disable by default.</td><td>Our package check fails the build when a mod with scripts lacks the setting, or the setting isn't Disable by default or isn't in the mod's own group.</td></tr>
-<tr><td>R17</td><td>The mod's document says how to turn on Papyrus logging.</td><td>The pre-release audit</td></tr>
+<tr><td>R17</td><td>The mod's document says how to turn on Papyrus logging.</td><td>It is on the design checklist we follow before each build. Our store-text generator also refuses a document in our current layout that has no Logging section.</td></tr>
 <tr><td>R18</td><td>The scripts are never compiled with the release flag.</td><td>sf-mod-build never uses it.</td></tr>
-<tr><td>R19</td><td>Each script uses the mod's own prefix and namespace, so no two of our mods share a script path.</td><td>The design review</td></tr>
+<tr><td>R19</td><td>Each script uses the mod's own prefix and namespace, so no two of our mods share a script path.</td><td>This rests on the judgement of the mod's author. Our package check can compare script paths with the installed mods, but that check is off by default.</td></tr>
 </tbody></table></div>
   <h3 id="mods-with-dialogue-items-or-another-authors-work">Mods with dialogue, items or another author's work</h3>
   <div class="frame"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
 <tbody>
-<tr><td>R20</td><td>Every conversation and dialogue scene can be left with B, Tab or Esc.</td><td>The pre-release audit and the test plan</td></tr>
-<tr><td>R21</td><td>Most custom items are sold by Marcel Duris at the Trade Authority on the Den.</td><td>The design review</td></tr>
-<tr><td>R22</td><td>A mod built on another author's work has that author's permission on record before any release.</td><td>The release checklist reads our permissions record.</td></tr>
+<tr><td>R20</td><td>Every conversation and dialogue scene can be left with B, Tab or Esc.</td><td>Checked by a reviewer in the pre-release audit. Some mods' test plans test it too.</td></tr>
+<tr><td>R21</td><td>Custom items are sold at all seven Trade Authority vendors. An older mod sells them at the Den until its next build.</td><td>This rests on the judgement of the mod's author, and no tool checks it.</td></tr>
+<tr><td>R22</td><td>A mod built on another author's work has that author's permission on record before any release.</td><td>Checked by hand against our permissions record before a release. No tool stops a release without it.</td></tr>
 </tbody></table></div>
   <h3 id="new-mods-and-mods-picked-for-creations">New mods and mods picked for Creations</h3>
   <div class="frame"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
 <tbody>
-<tr><td>R23</td><td>Text the player must see is a Message record shown with <code>Show()</code>.</td><td><a href="https://github.com/taosecurity/sf-papyrus-ref" target="_blank" rel="noopener">sf-papyrus-ref</a> and the Creations check</td></tr>
-<tr><td>R24</td><td>A new builder uses <a href="https://github.com/taosecurity/BuildKit" target="_blank" rel="noopener">BuildKit</a>.</td><td>The design review</td></tr>
+<tr><td>R23</td><td>Text the player must see is a Message record shown with <code>Show()</code>.</td><td><a href="https://github.com/taosecurity/sf-papyrus-ref" target="_blank" rel="noopener">sf-papyrus-ref</a> and the Creations check warn about on-screen Debug calls. The warnings don't stop the build.</td></tr>
+<tr><td>R24</td><td>A new builder uses <a href="https://github.com/taosecurity/BuildKit" target="_blank" rel="noopener">BuildKit</a>.</td><td>It is on the design checklist we follow before each build, and no tool checks it.</td></tr>
 </tbody></table></div>
   <h3 id="every-released-mod">Every released mod</h3>
   <div class="frame"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
 <tbody>
-<tr><td>R25</td><td><code>FEATURES-&lt;ModName&gt;.md</code> holds all of the mod's text, and <code>README.md</code> is a byte-for-byte copy of it.</td><td>The build stops when they differ.</td></tr>
-<tr><td>R26</td><td>The store text is generated from the FEATURES file, never written by hand.</td><td>Our store-text generator</td></tr>
+<tr><td>R25</td><td><code>FEATURES-&lt;ModName&gt;.md</code> holds all of the mod's text, and <code>README.md</code> is a byte-for-byte copy of it.</td><td>Most of our builds stop when they differ. Some older mods' builds don't compare them yet.</td></tr>
+<tr><td>R26</td><td>The store text is generated from the FEATURES file, never written by hand.</td><td>Our store-text generator writes the Nexus text, and sf-mod-build writes the Creations description. Our upload check reports an error when the Nexus text differs from the generated copy.</td></tr>
 </tbody></table></div>
   <h3 id="every-mod-that-replaces-game-files">Every mod that replaces game files</h3>
   <div class="frame"><table>
@@ -151,7 +151,7 @@
   <div class="frame"><table>
 <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">How it is checked</th></tr></thead>
 <tbody>
-<tr><td>R29</td><td>Every inventory item with a model copies the preview transforms of the vanilla item whose model it reuses, so it doesn't lie flat in the inventory preview.</td><td>Our package check fails the build otherwise.</td></tr>
+<tr><td>R29</td><td>Every inventory item with a model copies the preview transforms of the vanilla item whose model it reuses, so it doesn't lie flat in the inventory preview.</td><td>Our package check fails the build when an aid item, misc item, book or key with a model has no inventory preview transform. It doesn't check other item types or compare the transform with the vanilla item's.</td></tr>
 </tbody></table></div>
   <div class="copybox"><div class="copyrow"><button type="button" class="copybtn" data-copy="copytext-2">Copy all 29 requirements</button><span class="copystatus" role="status" aria-live="polite"></span></div>
 <details class="copytext"><summary>Show the text that the button copies (29 lines without the last column)</summary><pre><code id="copytext-2">Requirements from the Mod Design Rules page
@@ -181,7 +181,7 @@ R19. Each script uses the mod's own prefix and namespace, so no two of our mods 
 
 Mods with dialogue, items or another author's work
 R20. Every conversation and dialogue scene can be left with B, Tab or Esc.
-R21. Most custom items are sold by Marcel Duris at the Trade Authority on the Den.
+R21. Custom items are sold at all seven Trade Authority vendors. An older mod sells them at the Den until its next build.
 R22. A mod built on another author's work has that author's permission on record before any release.
 
 New mods and mods picked for Creations
@@ -223,7 +223,7 @@ R29. Every inventory item with a model copies the preview transforms of the vani
 </section>
 <section id="gameplay-rules" class="cat h150">
   <h2>Gameplay rules</h2>
-  <ul><li><strong>Every conversation can be left.</strong> Players leave each conversation and dialogue scene with the controller's B or the keyboard's Tab or Esc, as in vanilla crew talks. A scene that blocks exit is a defect to fix.</li><li><strong>Every item works by itself.</strong> An item that does something when used needs nothing else first. If its questline hasn't begun, the item starts it. The one exception is a quest that only the game can start, with an event such as a flight. The item then waits, tells the player what starts the quest and runs once the game starts it.</li><li><strong>Marcel Duris sells our custom items.</strong> He trades at the Trade Authority on the Den, and our items are not handed out or delivered to the ship. A few items are sold by the vendors players would expect instead.</li><li><strong>The Den's Ship Services Technician sells our ships.</strong></li><li><strong>Faction mods share one name pattern.</strong> Each is called "Faction Quest Completion - &lt;Faction&gt;" and has its own prefix.</li></ul>
+  <ul><li><strong>Every conversation can be left.</strong> Players leave each conversation and dialogue scene with the controller's B or the keyboard's Tab or Esc, as in vanilla crew talks. A scene that blocks exit is a defect to fix.</li><li><strong>Every item works by itself.</strong> An item that does something when used needs nothing else first. If its questline hasn't begun, the item starts it. The one exception is a quest that only the game can start, with an event such as a flight. The item then waits, tells the player what starts the quest and runs once the game starts it.</li><li><strong>The Trade Authority sells our custom items.</strong> All seven Trade Authority vendors stock them, and our items are not handed out or delivered to the ship. An older mod sells them only at the Den until its next build. A few items are sold by the vendors players would expect instead.</li><li><strong>The Den's Ship Services Technician sells our ships.</strong></li><li><strong>Faction mods share one name pattern.</strong> Each is called "Faction Quest Completion - &lt;Faction&gt;" and has its own prefix.</li></ul>
 </section>
 <section id="fixing-someone-elses-mod" class="cat h288">
   <h2>Fixing someone else's mod</h2>

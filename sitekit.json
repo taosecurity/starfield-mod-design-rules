@@ -28,12 +28,12 @@
   "index.html",
   "preview.png"
  ],
- "fingerprint": "sha256:402c28cd0e2eaf62fce02b70eafaa84e528da8e9a42f993bfd17d82ed50ee360",
+ "fingerprint": "sha256:c0561765f762b39b6c910993e973c2422e402d005078edb2c9e4e480e178c9bd",
  "kit": "1",
  "pages": {
   "index.html": {
-   "date": "2026-12-25",
-   "hash": "444d523ee76bb05117c80e1bf05e8533509882103997a3cfc8277a8dd480de76"
+   "date": "2026-12-26",
+   "hash": "ebeeb549b24ba2a510eb5580a349082e855b9f4beb151814854e1027f918bd0b"
   }
  },
  "schema": 1
